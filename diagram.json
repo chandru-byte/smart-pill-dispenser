@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "author": "Chandru V",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard-half", "id": "bb1", "top": 429, "left": -93.2, "attrs": {} },
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 115.2, "left": 120.04, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo1", "top": 142, "left": -115.2, "attrs": {} },
+    { "type": "wokwi-ds1307", "id": "rtc1", "top": 157.8, "left": 288.1, "attrs": {} },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": -7.2, "left": 69, "attrs": { "volume": "0.1" } },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 15.8,
+      "left": 249.6,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    { "type": "wokwi-servo", "id": "servo2", "top": 218.8, "left": -115.2, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo3", "top": 295.6, "left": -115.2, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "servo1:PWM", "esp:18", "orange", [ "h0", "v0.2", "h-48", "v-105.6", "h393.6", "v115.2" ] ],
+    [ "rtc1:SDA", "esp:21", "green", [ "h0" ] ],
+    [ "rtc1:SCL", "esp:22", "green", [ "h-48", "v-38.6" ] ],
+    [ "bz1:2", "esp:25", "red", [ "v0" ] ],
+    [ "btn1:1.l", "esp:26", "green", [ "h-96", "v67.2", "h-38.4", "v134.4" ] ],
+    [ "esp:5V", "bb1:3t.a", "red", [ "h-57.45", "v86.4", "h-115.2" ] ],
+    [ "servo1:V+", "bb1:3t.e", "green", [ "h-57.6", "v307.3" ] ],
+    [ "servo2:V+", "bb1:3t.d", "green", [ "h-48", "v230.5" ] ],
+    [ "servo3:V+", "bb1:3t.c", "green", [ "h-28.8", "v144.1" ] ],
+    [ "servo2:PWM", "esp:19", "red", [ "h-38.4", "v-172.6", "h393.6", "v96" ] ],
+    [ "servo3:PWM", "esp:23", "black", [ "h-19.2", "v-239.8", "h355.2" ] ],
+    [ "esp:GND.1", "bb1:10t.a", "black", [ "h0" ] ],
+    [ "servo1:GND", "bb1:10t.b", "black", [ "h57.6", "v201.6", "h0", "v67.2", "h67.2" ] ],
+    [ "servo2:GND", "bb1:10t.c", "#8f4814", [ "h48", "v201.6" ] ],
+    [ "servo3:GND", "bb1:10t.e", "#8f4814", [ "h0", "v192" ] ],
+    [ "btn1:1.r", "bb1:13t.a", "green", [ "v0", "h105.8", "v412.8" ] ],
+    [ "rtc1:GND", "bb1:13t.b", "black", [ "h-28.8", "v-28.8", "h144", "v345.6" ] ],
+    [ "rtc1:5V", "bb1:3t.b", "red", [ "h-9.6", "v287.6", "h-326.4" ] ],
+    [ "bz1:1", "bb1:13t.c", "black", [ "v0" ] ],
+    [ "esp:GND.2", "bb1:13t.e", "black", [ "v0", "h38.4", "v355.2" ] ]
+  ],
+  "dependencies": {}
+}
